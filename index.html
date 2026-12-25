@@ -1,710 +1,399 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mão Direita & Mão Esquerda — Desde 2026</title>
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter e Montserrat -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Montserrat', 'sans-serif'],
-                    },
-                    colors: {
-                        direita: {
-                            orange: '#FF5A00',
-                            navy: '#0A3D62',
-                            sky: '#74B9FF',
-                            olive: '#78865F',
-                        },
-                        esquerda: {
-                            slate: '#333B44',
-                            dark: '#2F3640',
-                            green: '#52E05E',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Animações suaves de flutuação para os escudos no Hero */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        @keyframes floatSlowDelay {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        .animate-float {
-            animation: floatSlow 5s ease-in-out infinite;
-        }
-        .animate-float-delay {
-            animation: floatSlowDelay 5s ease-in-out 1.5s infinite;
-        }
-        /* Fundo geométrico sutil para a seção Hero */
-        .hero-split-bg {
-            background: linear-gradient(115deg, #fff8f4 0%, #ffffff 48%, #f2fcf3 52%, #f4f7f5 100%);
-        }
-        @media (max-width: 768px) {
-            .hero-split-bg {
-                background: linear-gradient(180deg, #fff8f4 0%, #ffffff 50%, #f2fcf3 100%);
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mão Direita & Mão Esquerda — Identidade Oficial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .crest-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .crest-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+<body class="bg-slate-950 text-slate-100 antialiased">
 
-    <!-- Toast de Notificação (para copiar códigos HEX) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
-        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-        </svg>
-        <span id="toast-message">Cor copiada!</span>
+  <!-- Definições Globais dos Escudos SVG -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <!-- Escudo Mão Direita -->
+    <symbol id="crest-mao-direita" viewBox="0 0 300 340">
+      <path d="M150 12 L272 48 C272 195 232 278 150 328 C68 278 28 195 28 48 Z"
+            fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-linejoin="round"/>
+      <text x="150" y="76" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#7D885B">desde 2026</text>
+      <text x="150" y="128" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="800" fill="#000000">Mão direita</text>
+      <!-- Asas Laranjas -->
+      <path d="M108 185 C74 176 52 152 46 122 C66 144 92 156 124 160 Z" fill="#FF5A00"/>
+      <path d="M112 200 C78 196 58 178 52 154 C72 170 96 178 122 182 Z" fill="#FF5A00"/>
+      <path d="M118 214 C90 212 72 200 66 182 C84 194 102 198 124 202 Z" fill="#FF5A00"/>
+      <path d="M192 185 C226 176 248 152 254 122 C234 144 208 156 176 160 Z" fill="#FF5A00"/>
+      <path d="M188 200 C222 196 242 178 248 154 C228 170 204 178 178 182 Z" fill="#FF5A00"/>
+      <path d="M182 214 C210 212 228 200 234 182 C216 194 198 198 176 202 Z" fill="#FF5A00"/>
+      <!-- Emblema Central Azul -->
+      <circle cx="150" cy="184" r="42" fill="#FFFFFF" stroke="#FF5A00" stroke-width="3"/>
+      <circle cx="150" cy="184" r="36" fill="#0D4771"/>
+      <circle cx="150" cy="184" r="24" fill="#8CD3FF" stroke="#0D4771" stroke-width="2"/>
+      <!-- Desenho da Bola -->
+      <polygon points="150,172 160,179 156,191 144,191 140,179" fill="#0D4771"/>
+      <line x1="150" y1="172" x2="150" y2="160" stroke="#0D4771" stroke-width="2.5"/>
+      <line x1="160" y1="179" x2="172" y2="175" stroke="#0D4771" stroke-width="2.5"/>
+      <line x1="156" y1="191" x2="165" y2="202" stroke="#0D4771" stroke-width="2.5"/>
+      <line x1="144" y1="191" x2="135" y2="202" stroke="#0D4771" stroke-width="2.5"/>
+      <line x1="140" y1="179" x2="128" y2="175" stroke="#0D4771" stroke-width="2.5"/>
+      <!-- Estrelas inferiores -->
+      <polygon points="150,208 152,213 157,213 153,216 154,221 150,218 146,221 147,216 143,213 148,213" fill="#FFFFFF"/>
+      <!-- Ornamento geométrico inferior -->
+      <rect x="114" y="250" width="72" height="36" rx="6" fill="none" stroke="#333333" stroke-width="2.5"/>
+      <polygon points="150,228 178,250 150,250 122,250" fill="none" stroke="#333333" stroke-width="2.5"/>
+      <polygon points="150,308 178,286 150,286 122,286" fill="none" stroke="#333333" stroke-width="2.5"/>
+      <polyline points="122,250 104,268 122,286" fill="none" stroke="#333333" stroke-width="2.5"/>
+      <polyline points="178,250 196,268 178,286" fill="none" stroke="#333333" stroke-width="2.5"/>
+    </symbol>
+
+    <!-- Escudo Mão Esquerda -->
+    <symbol id="crest-mao-esquerda" viewBox="0 0 300 340">
+      <path d="M150 14 L276 48 C276 196 234 282 150 328 C66 282 24 196 24 48 Z"
+            fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-linejoin="round"/>
+      <!-- Faixa superior -->
+      <polygon points="28,74 72,74 72,110 28,110 46,92" fill="#323842" stroke="#111111" stroke-width="2"/>
+      <polygon points="272,74 228,74 228,110 272,110 254,92" fill="#323842" stroke="#111111" stroke-width="2"/>
+      <path d="M56 62 Q150 40 244 62 L244 102 Q150 80 56 102 Z" fill="#323842" stroke="#111111" stroke-width="2.5"/>
+      <text x="150" y="84" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#5EF27B" letter-spacing="0.5">MÃO ESQUERDA</text>
+      <!-- Símbolo circular com 5 furos -->
+      <circle cx="150" cy="204" r="76" fill="#000000"/>
+      <circle cx="150" cy="204" r="22" fill="#FFFFFF"/>
+      <circle cx="110" cy="164" r="21" fill="#FFFFFF"/>
+      <circle cx="190" cy="164" r="21" fill="#FFFFFF"/>
+      <circle cx="110" cy="244" r="21" fill="#FFFFFF"/>
+      <circle cx="190" cy="244" r="21" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- Escudo Mão do Paraguai (Cores do Paraguai: #0038A8, #D52B1E, #FFFFFF) -->
+    <symbol id="crest-mao-paraguai" viewBox="0 0 320 320">
+      <defs>
+        <path id="paraguai-text-arc" d="M 48,160 A 112,112 0 1,1 272,160"/>
+      </defs>
+      <!-- Anéis externos -->
+      <circle cx="160" cy="160" r="146" fill="#FFFFFF" stroke="#0038A8" stroke-width="10"/>
+      <circle cx="160" cy="160" r="134" fill="none" stroke="#D52B1E" stroke-width="3" stroke-dasharray="10,6"/>
+      <circle cx="160" cy="160" r="126" fill="none" stroke="#0038A8" stroke-width="2"/>
+      <!-- Texto curvado -->
+      <text font-family="Inter, Arial, sans-serif" font-size="25" font-weight="900" fill="#0038A8" letter-spacing="1.5">
+        <textPath href="#paraguai-text-arc" startOffset="50%" text-anchor="middle">Mão do Paraguai</textPath>
+      </text>
+      <!-- Padrão geométrico central -->
+      <g stroke="#0038A8" stroke-width="1.6" fill="none" opacity="0.85">
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(0 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(25 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(50 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(75 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(100 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(125 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(150 160 158)"/>
+      </g>
+      <!-- Círculo central -->
+      <circle cx="160" cy="158" r="44" fill="#FFFFFF" stroke="#D52B1E" stroke-width="3"/>
+      <text x="160" y="163" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#0038A8">desde 2024</text>
+      <!-- Asas na base -->
+      <path d="M132 252 C102 246 74 226 56 198 C82 218 108 228 138 232 Z" fill="#D52B1E"/>
+      <path d="M134 264 C106 260 84 244 70 224 C92 238 114 244 138 248 Z" fill="#0038A8"/>
+      <path d="M188 252 C218 246 246 226 264 198 C238 218 212 228 182 232 Z" fill="#D52B1E"/>
+      <path d="M186 264 C214 260 236 244 250 224 C228 238 206 244 182 248 Z" fill="#0038A8"/>
+      <!-- Bola na base -->
+      <circle cx="160" cy="252" r="28" fill="#FFFFFF" stroke="#0038A8" stroke-width="3"/>
+      <polygon points="160,238 172,247 167,261 153,261 148,247" fill="#D52B1E"/>
+      <line x1="160" y1="238" x2="160" y2="224" stroke="#0038A8" stroke-width="2.5"/>
+      <line x1="172" y1="247" x2="186" y2="243" stroke="#0038A8" stroke-width="2.5"/>
+      <line x1="167" y1="261" x2="175" y2="274" stroke="#0038A8" stroke-width="2.5"/>
+      <line x1="153" y1="261" x2="145" y2="274" stroke="#0038A8" stroke-width="2.5"/>
+      <line x1="148" y1="247" x2="134" y2="243" stroke="#0038A8" stroke-width="2.5"/>
+    </symbol>
+  </svg>
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/85 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="#topo" class="flex items-center gap-3 font-black tracking-tight text-lg">
+        <span class="px-2.5 py-1 rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/30">MD</span>
+        <span class="text-slate-500">&times;</span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">ME</span>
+        <span class="hidden sm:inline text-slate-200 ml-1">Mão Direita & Mão Esquerda</span>
+      </a>
+      <nav class="flex flex-wrap gap-4 text-sm font-semibold text-slate-300">
+        <a href="#times" class="hover:text-white transition">Os Clubes</a>
+        <a href="#confronto" class="hover:text-white transition">Confronto</a>
+        <a href="#identidade" class="hover:text-white transition">Cores & Escudos</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- 1. Navbar Limpa e Responsiva -->
-    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- Logo / Nome -->
-                <a href="#inicio" class="flex items-center gap-2.5 group">
-                    <div class="flex -space-x-2">
-                        <span class="w-4 h-4 rounded-full bg-direita-orange ring-2 ring-white"></span>
-                        <span class="w-4 h-4 rounded-full bg-esquerda-green ring-2 ring-white"></span>
-                    </div>
-                    <span class="font-display font-extrabold text-lg tracking-tight text-slate-900">
-                        MD <span class="text-slate-400 font-light mx-0.5">&amp;</span> ME
-                    </span>
-                </a>
+  <!-- Hero -->
+  <section id="topo" class="relative overflow-hidden py-20 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-slate-800 text-slate-300 border border-slate-700 mb-6">
+        Portal Oficial de Identidade & História
+      </p>
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-6">
+        <span class="text-orange-400">Mão Direita</span>
+        <span class="text-slate-500 mx-2">&</span>
+        <span class="text-emerald-400">Mão Esquerda</span>
+      </h1>
+      <p class="max-w-2xl mx-auto text-slate-400 text-lg mb-12">
+        Dois símbolos, uma rivalidade institucional e identidades visuais únicas — celebrando a tradição, os escudos e as cores de cada clube.
+      </p>
 
-                <!-- Menu Desktop -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#inicio" class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">Início</a>
-                    <a href="#mao-direita" class="text-sm font-semibold text-slate-600 hover:text-direita-orange transition-colors">Mão Direita</a>
-                    <a href="#mao-esquerda" class="text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors">Mão Esquerda</a>
-                    <a href="#rivalidade" class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">Rivalidade</a>
-                    <a href="#identidade" class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">Identidade Visual</a>
-                </nav>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
+        <div class="crest-card bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col items-center">
+          <svg class="w-44 h-48 drop-shadow-xl mb-4"><use href="#crest-mao-direita"/></svg>
+          <h2 class="text-2xl font-extrabold text-white">Mão Direita</h2>
+          <p class="text-sm text-orange-400 font-semibold mt-1">Desde 2026</p>
+        </div>
+        <div class="crest-card bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col items-center">
+          <svg class="w-44 h-48 drop-shadow-xl mb-4"><use href="#crest-mao-esquerda"/></svg>
+          <h2 class="text-2xl font-extrabold text-white">Mão Esquerda</h2>
+          <p class="text-sm text-emerald-400 font-semibold mt-1">Identidade Oficial</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                <!-- Botão Menu Mobile -->
-                <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
+  <!-- Os Clubes -->
+  <section id="times" class="py-16 px-4 bg-slate-900/50 border-y border-slate-800">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-black mb-2">Os Dois Clubes</h2>
+        <p class="text-slate-400">História, conceito visual e pilares institucionais.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Card Mão Direita -->
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-8">
+          <div class="flex items-center gap-4 mb-5">
+            <svg class="w-16 h-16 shrink-0"><use href="#crest-mao-direita"/></svg>
+            <div>
+              <h3 class="text-2xl font-black text-white">Mão Direita</h3>
+              <p class="text-sm font-semibold text-orange-400">Tradição & Precisão • Desde 2026</p>
             </div>
+          </div>
+          <p class="text-slate-300 leading-relaxed mb-4">
+            Fundado com o propósito de unir força simbólica e elegância geométrica, o Mão Direita carrega asas laranjas abertas em volta do emblema azul central, representando ambição e equilíbrio.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-xs font-bold rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">Laranja Intenso</span>
+            <span class="px-3 py-1 text-xs font-bold rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Azul Clássico</span>
+            <span class="px-3 py-1 text-xs font-bold rounded-full bg-slate-800 text-slate-300 border border-slate-700">Branco Puro</span>
+          </div>
+        </article>
+
+        <!-- Card Mão Esquerda -->
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-8">
+          <div class="flex items-center gap-4 mb-5">
+            <svg class="w-16 h-16 shrink-0"><use href="#crest-mao-esquerda"/></svg>
+            <div>
+              <h3 class="text-2xl font-black text-white">Mão Esquerda</h3>
+              <p class="text-sm font-semibold text-emerald-400">Estilo Direto & Personalidade</p>
+            </div>
+          </div>
+          <p class="text-slate-300 leading-relaxed mb-4">
+            Com uma faixa superior escura e tipografia verde vibrante, o Mão Esquerda aposta em um símbolo minimalista e marcante que se destaca instantaneamente em qualquer fundo.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Verde Neon</span>
+            <span class="px-3 py-1 text-xs font-bold rounded-full bg-slate-700/60 text-slate-200 border border-slate-600">Grafite Escuro</span>
+            <span class="px-3 py-1 text-xs font-bold rounded-full bg-slate-800 text-slate-300 border border-slate-700">Preto & Branco</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Especial: Confronto Mão Esquerda vs Mão do Paraguai -->
+  <section id="confronto" class="py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest bg-red-600/20 text-red-400 border border-red-500/30 mb-4">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          Confronto Especial
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white">Mão Esquerda vs Mão do Paraguai</h2>
+        <p class="text-slate-400 mt-2">Evento institucional em destaque — cobertura visual e identidade das equipes.</p>
+      </div>
+
+      <!-- Card estilo transmissão -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/60 border border-slate-700 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <!-- Data e Hora -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+          <span class="px-4 py-1.5 rounded-full bg-slate-950/80 border border-slate-700 text-sm font-bold text-white">
+            📅 26/12/2026
+          </span>
+          <span class="px-4 py-1.5 rounded-full bg-slate-950/80 border border-slate-700 text-sm font-bold text-emerald-400">
+            ⏰ 15:30 (Horário de Brasília)
+          </span>
         </div>
 
-        <!-- Menu Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
-            <a href="#inicio" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">Início</a>
-            <a href="#mao-direita" class="block px-3 py-2.5 rounded-lg text-base font-medium text-direita-orange hover:bg-orange-50">Mão Direita</a>
-            <a href="#mao-esquerda" class="block px-3 py-2.5 rounded-lg text-base font-medium text-emerald-600 hover:bg-emerald-50">Mão Esquerda</a>
-            <a href="#rivalidade" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">Rivalidade</a>
-            <a href="#identidade" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">Identidade Visual</a>
+        <!-- Confronto Visual -->
+        <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-8 text-center">
+          <div class="flex flex-col items-center">
+            <svg class="w-36 h-40 drop-shadow-xl mb-3"><use href="#crest-mao-esquerda"/></svg>
+            <h3 class="text-2xl font-black text-white">Mão Esquerda</h3>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 mt-1">Mandante</span>
+          </div>
+
+          <div class="flex flex-col items-center justify-center">
+            <div class="px-6 py-3 rounded-2xl bg-slate-950 border border-slate-800 shadow-inner">
+              <span class="text-4xl sm:text-5xl font-black tracking-tighter text-slate-200">VS</span>
+            </div>
+            <p class="text-xs text-slate-400 uppercase tracking-widest mt-3">26/12/2026 • 15:30</p>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <svg class="w-40 h-40 drop-shadow-xl mb-3"><use href="#crest-mao-paraguai"/></svg>
+            <h3 class="text-2xl font-black text-white">Mão do Paraguai</h3>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400 mt-1">Visitante • Desde 2024</span>
+          </div>
         </div>
-    </header>
 
-    <!-- Definições reutilizáveis dos Escudos em SVG -->
-    <svg class="hidden" aria-hidden="true">
-        <defs>
-            <!-- ESCUDO 1: MÃO DIREITA -->
-            <g id="crest-mao-direita" viewBox="0 0 400 440">
-                <!-- Escudo Branco com Borda Preta -->
-                <path d="M200 14 C140 44, 75 56, 30 56 C20 190, 56 340, 200 424 C344 340, 380 190, 370 56 C325 56, 260 44, 200 14 Z" fill="#FFFFFF" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>
-                
-                <!-- Texto superior: desde 2026 -->
-                <text x="200" y="96" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="30" fill="#78865F" letter-spacing="0.5">desde 2026</text>
-                
-                <!-- Texto principal: Mão direita -->
-                <text x="200" y="162" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="54" fill="#000000" letter-spacing="-0.5">Mão direita</text>
-                
-                <!-- Asas Laranja Abertas nas Laterais -->
-                <!-- Asa Esquerda -->
-                <g fill="#FF5A00">
-                    <path d="M148 214 C120 202, 86 196, 60 156 C62 198, 86 226, 134 236 Z"/>
-                    <path d="M144 239 C110 232, 78 220, 64 188 C72 222, 96 248, 136 254 Z"/>
-                    <path d="M146 256 C118 256, 92 248, 76 224 C86 254, 114 274, 152 272 Z"/>
-                </g>
-                <!-- Asa Direita -->
-                <g fill="#FF5A00">
-                    <path d="M252 214 C280 202, 314 196, 340 156 C338 198, 314 226, 266 236 Z"/>
-                    <path d="M256 239 C290 232, 322 220, 336 188 C328 222, 304 248, 264 254 Z"/>
-                    <path d="M254 256 C282 256, 308 248, 324 224 C314 254, 286 274, 248 272 Z"/>
-                </g>
-                
-                <!-- Círculo Central Azul-Marinho e Azul-Claro -->
-                <circle cx="200" cy="242" r="56" fill="#FF5A00"/>
-                <circle cx="200" cy="242" r="51" fill="#FFFFFF"/>
-                <circle cx="200" cy="242" r="48" fill="#0A3D62"/>
-                <circle cx="200" cy="242" r="43" fill="none" stroke="#74B9FF" stroke-width="2"/>
-                
-                <!-- Coroa de Louros Simplificada (Azul-Claro) -->
-                <g fill="#74B9FF">
-                    <!-- Ramo Esquerdo -->
-                    <ellipse cx="164" cy="242" rx="4" ry="8" transform="rotate(-10 164 242)"/>
-                    <ellipse cx="167" cy="228" rx="4" ry="8" transform="rotate(15 167 228)"/>
-                    <ellipse cx="174" cy="216" rx="4" ry="7" transform="rotate(35 174 216)"/>
-                    <ellipse cx="167" cy="256" rx="4" ry="8" transform="rotate(-35 167 256)"/>
-                    <ellipse cx="175" cy="268" rx="4" ry="7" transform="rotate(-55 175 268)"/>
-                    <!-- Ramo Direito -->
-                    <ellipse cx="236" cy="242" rx="4" ry="8" transform="rotate(10 236 242)"/>
-                    <ellipse cx="233" cy="228" rx="4" ry="8" transform="rotate(-15 233 228)"/>
-                    <ellipse cx="226" cy="216" rx="4" ry="7" transform="rotate(-35 226 216)"/>
-                    <ellipse cx="233" cy="256" rx="4" ry="8" transform="rotate(35 233 256)"/>
-                    <ellipse cx="225" cy="268" rx="4" ry="7" transform="rotate(55 225 268)"/>
-                    <!-- Pequenas Estrelas na Base -->
-                    <circle cx="190" cy="279" r="2.2"/>
-                    <circle cx="200" cy="281" r="2.8"/>
-                    <circle cx="210" cy="279" r="2.2"/>
-                </g>
-
-                <!-- Bola de Futebol no Centro -->
-                <circle cx="200" cy="242" r="25" fill="#74B9FF" stroke="#0A3D62" stroke-width="2"/>
-                <!-- Pentágono Central da Bola -->
-                <polygon points="200,231 209,238 206,249 194,249 191,238" fill="#0A3D62"/>
-                <!-- Linhas / Gomos -->
-                <g stroke="#0A3D62" stroke-width="2.2" fill="none">
-                    <line x1="200" y1="231" x2="200" y2="217"/>
-                    <line x1="209" y1="238" x2="222" y2="233"/>
-                    <line x1="206" y1="249" x2="214" y2="261"/>
-                    <line x1="194" y1="249" x2="186" y2="261"/>
-                    <line x1="191" y1="238" x2="178" y2="233"/>
-                </g>
-                <path d="M188 220 L200 223 L212 220" stroke="#0A3D62" stroke-width="2" fill="none"/>
-
-                <!-- Detalhe Geométrico em Contorno Preto/Cinza na Parte Inferior -->
-                <g fill="none" stroke="#333333" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-                    <!-- Losango rotacionado -->
-                    <path d="M200 296 L236 336 L200 376 L164 336 Z" stroke-opacity="0.85"/>
-                    <!-- Retângulo horizontal com cantos arredondados -->
-                    <rect x="150" y="321" width="100" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.85"/>
-                    <!-- Re-desenhar pontas internas para o efeito entrelaçado -->
-                    <path d="M174 321 L200 296 L226 321"/>
-                    <path d="M174 365 L200 390 L226 365"/>
-                </g>
-            </g>
-
-            <!-- ESCUDO 2: MÃO ESQUERDA -->
-            <g id="crest-mao-esquerda" viewBox="0 0 400 440">
-                <!-- Escudo Branco com Borda Preta -->
-                <path d="M200 14 C140 44, 75 56, 30 56 C20 190, 56 340, 200 424 C344 340, 380 190, 370 56 C325 56, 260 44, 200 14 Z" fill="#FFFFFF" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>
-                
-                <!-- Faixa / Banner Superior em Cinza-Escuro / Ardósia (#333B44) -->
-                <g>
-                    <!-- Ponta Esquerda -->
-                    <polygon points="40,94 86,94 86,136 40,136 58,115" fill="#2A3139" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-                    <!-- Ponta Direita -->
-                    <polygon points="360,94 314,94 314,136 360,136 342,115" fill="#2A3139" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-                    <!-- Corpo Curvo da Faixa -->
-                    <path d="M74 82 Q200 54 326 82 L326 128 Q200 100 74 128 Z" fill="#333B44" stroke="#000000" stroke-width="2.8" stroke-linejoin="round"/>
-                    <!-- Caminho para o texto curvado -->
-                    <path id="banner-text-path" d="M84 111 Q200 84 316 111" fill="none"/>
-                    <text fill="#52E05E" font-family="'Montserrat', sans-serif" font-weight="700" font-size="27" letter-spacing="1.2">
-                        <textPath href="#banner-text-path" startOffset="50%" text-anchor="middle">MÃO ESQUERDA</textPath>
-                    </text>
-                </g>
-
-                <!-- Emblema Central: Círculo Preto com 5 Círculos Brancos Internos -->
-                <g transform="translate(200, 264)">
-                    <circle cx="0" cy="0" r="96" fill="#000000"/>
-                    <!-- Círculo Branco Central -->
-                    <circle cx="0" cy="0" r="28" fill="#FFFFFF"/>
-                    <!-- 4 Círculos Brancos ao Redor -->
-                    <circle cx="-48" cy="-48" r="25" fill="#FFFFFF"/>
-                    <circle cx="48" cy="-48" r="25" fill="#FFFFFF"/>
-                    <circle cx="-48" cy="48" r="25" fill="#FFFFFF"/>
-                    <circle cx="48" cy="48" r="25" fill="#FFFFFF"/>
-                </g>
-            </g>
-        </defs>
-    </svg>
-
-    <!-- 2. Hero Section -->
-    <section id="inicio" class="hero-split-bg relative py-14 md:py-24 overflow-hidden border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Badge Superior -->
-            <div class="text-center mb-10 md:mb-14">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border border-slate-200 text-xs font-bold uppercase tracking-widest text-slate-600 mb-5">
-                    <span class="w-2 h-2 rounded-full bg-direita-orange"></span>
-                    Fundação 2026
-                    <span class="w-2 h-2 rounded-full bg-esquerda-green"></span>
-                </span>
-                <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-tight text-slate-900 leading-tight">
-                    Dois Lados.<br class="sm:hidden"> <span class="bg-clip-text text-transparent bg-gradient-to-r from-direita-orange via-slate-800 to-esquerda-green">Uma Só Paixão.</span>
-                </h1>
-                <p class="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
-                    Conheça a história, a simbologia e a identidade visual oficial dos clubes que representam os dois opostos mais marcantes nascidos em 2026.
-                </p>
-            </div>
-
-            <!-- Apresentação Lado a Lado dos Escudos -->
-            <div class="grid grid-cols-1 md:grid-cols-11 gap-8 md:gap-4 items-center max-w-5xl mx-auto">
-                
-                <!-- Lado Mão Direita -->
-                <div class="md:col-span-5 flex flex-col items-center text-center group">
-                    <a href="#mao-direita" class="relative p-4 sm:p-6 transition-transform duration-300 group-hover:scale-105 animate-float">
-                        <div class="absolute inset-0 bg-direita-orange/15 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                        <svg class="w-52 h-56 sm:w-64 sm:h-72 relative drop-shadow-xl" viewBox="0 0 400 440">
-                            <use href="#crest-mao-direita"/>
-                        </svg>
-                    </a>
-                    <h2 class="mt-4 font-display font-extrabold text-2xl text-direita-navy">Mão Direita</h2>
-                    <p class="text-sm font-medium text-direita-orange mt-1 uppercase tracking-wider">Asas de Glória &amp; Tradição</p>
-                </div>
-
-                <!-- Divisor Central VS / Símbolo -->
-                <div class="md:col-span-1 flex items-center justify-center">
-                    <div class="w-12 h-12 rounded-full bg-slate-900 text-white font-display font-black text-sm flex items-center justify-center shadow-lg border-4 border-white">
-                        &amp;
-                    </div>
-                </div>
-
-                <!-- Lado Mão Esquerda -->
-                <div class="md:col-span-5 flex flex-col items-center text-center group">
-                    <a href="#mao-esquerda" class="relative p-4 sm:p-6 transition-transform duration-300 group-hover:scale-105 animate-float-delay">
-                        <div class="absolute inset-0 bg-esquerda-green/20 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                        <svg class="w-52 h-56 sm:w-64 sm:h-72 relative drop-shadow-xl" viewBox="0 0 400 440">
-                            <use href="#crest-mao-esquerda"/>
-                        </svg>
-                    </a>
-                    <h2 class="mt-4 font-display font-extrabold text-2xl text-esquerda-dark">Mão Esquerda</h2>
-                    <p class="text-sm font-medium text-emerald-600 mt-1 uppercase tracking-wider">Precisão &amp; Identidade Moderna</p>
-                </div>
-
-            </div>
+        <!-- Botões Interativos -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <button onclick="togglePreviewModal()" class="px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold transition shadow-lg">
+            Ver Prévia Institucional
+          </button>
+          <button onclick="showToast('Lembrete salvo: Mão Esquerda vs Mão do Paraguai — 26/12/2026 às 15:30!')" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold transition">
+            Anotar no Lembrete
+          </button>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- 3. Seção "Mão Direita" -->
-    <section id="mao-direita" class="py-20 md:py-28 bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Escudo e Destaque -->
-                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-br from-orange-50 to-sky-50/70 p-10 rounded-3xl border border-orange-100 shadow-inner">
-                    <svg class="w-60 h-64 sm:w-72 sm:h-80 drop-shadow-2xl" viewBox="0 0 400 440">
-                        <use href="#crest-mao-direita"/>
-                    </svg>
-                    <span class="mt-6 text-xs font-bold uppercase tracking-widest text-direita-olive bg-white px-4 py-1.5 rounded-full border border-slate-200 shadow-sm">
-                        Desde 2026
-                    </span>
-                </div>
-
-                <!-- Conteúdo Institucional -->
-                <div class="lg:col-span-7 space-y-8">
-                    <div>
-                        <div class="inline-flex items-center gap-2 text-direita-orange font-bold text-sm uppercase tracking-wider mb-2">
-                            <span class="w-8 h-0.5 bg-direita-orange rounded-full"></span>
-                            Identidade do Clube
-                        </div>
-                        <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">Mão Direita</h2>
-                        <p class="mt-4 text-slate-600 leading-relaxed text-base sm:text-lg">
-                            Nascido em 2026 com a proposta de unir energia, elevação e respeito às raízes clássicas do esporte, o <strong>Mão Direita</strong> carrega uma identidade visual imponente e cheia de simbolismo. Sua estética combina o calor vibrante do laranja com a nobreza do azul-marinho e a leveza do azul-claro.
-                        </p>
-                    </div>
-
-                    <!-- Significado do Escudo & Valores -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <h3 class="font-display font-bold text-slate-900 mb-1.5 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-direita-orange"></span>
-                                Asas Laranja
-                            </h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Simbolizam impulso, ambição e a busca constante por voos mais altos dentro e fora de campo.
-                            </p>
-                        </div>
-                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <h3 class="font-display font-bold text-slate-900 mb-1.5 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-direita-navy"></span>
-                                Bola &amp; Louros Azuis
-                            </h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                A coroa de louros que envolve a bola azul representa a honra, a união e a essência pura do esporte.
-                            </p>
-                        </div>
-                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 sm:col-span-2">
-                            <h3 class="font-display font-bold text-slate-900 mb-1.5 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span>
-                                Valores do Clube
-                            </h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Respeito à fundação, determinação coletiva, espírito esportivo inegociável e orgulho pela própria bandeira.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Paleta de Cores Oficial -->
-                    <div>
-                        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-500 mb-3">Paleta Oficial (Clique para copiar)</h3>
-                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                            <button onclick="copyHex('#FF5A00', 'Laranja Mão Direita')" class="group text-left bg-white p-2 rounded-xl border border-slate-200 hover:border-direita-orange hover:shadow-md transition-all">
-                                <div class="h-12 w-full rounded-lg bg-[#FF5A00] mb-2"></div>
-                                <p class="text-xs font-bold text-slate-800">Laranja</p>
-                                <p class="text-[11px] font-mono text-slate-500 group-hover:text-direita-orange">#FF5A00</p>
-                            </button>
-                            <button onclick="copyHex('#0A3D62', 'Azul-Marinho Mão Direita')" class="group text-left bg-white p-2 rounded-xl border border-slate-200 hover:border-direita-navy hover:shadow-md transition-all">
-                                <div class="h-12 w-full rounded-lg bg-[#0A3D62] mb-2"></div>
-                                <p class="text-xs font-bold text-slate-800">Azul-Marinho</p>
-                                <p class="text-[11px] font-mono text-slate-500 group-hover:text-direita-navy">#0A3D62</p>
-                            </button>
-                            <button onclick="copyHex('#74B9FF', 'Azul-Claro Mão Direita')" class="group text-left bg-white p-2 rounded-xl border border-slate-200 hover:border-direita-sky hover:shadow-md transition-all">
-                                <div class="h-12 w-full rounded-lg bg-[#74B9FF] mb-2"></div>
-                                <p class="text-xs font-bold text-slate-800">Azul-Claro</p>
-                                <p class="text-[11px] font-mono text-slate-500 group-hover:text-sky-600">#74B9FF</p>
-                            </button>
-                            <button onclick="copyHex('#FFFFFF', 'Branco Mão Direita')" class="group text-left bg-white p-2 rounded-xl border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all">
-                                <div class="h-12 w-full rounded-lg bg-[#FFFFFF] border border-slate-200 mb-2"></div>
-                                <p class="text-xs font-bold text-slate-800">Branco</p>
-                                <p class="text-[11px] font-mono text-slate-500">#FFFFFF</p>
-                            </button>
-                            <button onclick="copyHex('#000000', 'Preto Mão Direita')" class="group text-left bg-white p-2 rounded-xl border border-slate-200 hover:border-slate-900 hover:shadow-md transition-all">
-                                <div class="h-12 w-full rounded-lg bg-[#000000] mb-2"></div>
-                                <p class="text-xs font-bold text-slate-800">Preto</p>
-                                <p class="text-[11px] font-mono text-slate-500">#000000</p>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+  <!-- Alternador de Fundo e Cores Oficiais -->
+  <section id="identidade" class="py-16 px-4 bg-slate-900/50 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-3xl font-black">Cores & Teste de Escudos</h2>
+          <p class="text-slate-400 text-sm">Alterne o fundo para testar o contraste ou clique em uma cor para copiar o código HEX.</p>
         </div>
-    </section>
-
-    <!-- 4. Seção "Mão Esquerda" -->
-    <section id="mao-esquerda" class="py-20 md:py-28 bg-slate-50 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Conteúdo Institucional (Esquerda no Desktop) -->
-                <div class="lg:col-span-7 space-y-8 order-2 lg:order-1">
-                    <div>
-                        <div class="inline-flex items-center gap-2 text-emerald-600 font-bold text-sm uppercase tracking-wider mb-2">
-                            <span class="w-8 h-0.5 bg-esquerda-green rounded-full"></span>
-                            Identidade do Clube
-                        </div>
-                        <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">Mão Esquerda</h2>
-                        <p class="mt-4 text-slate-600 leading-relaxed text-base sm:text-lg">
-                            Direto, marcante e com uma estética contemporânea, o <strong>Mão Esquerda</strong> representa a força do contraste e a ousadia de fazer diferente. Seu visual minimalista em preto, cinza-ardósia e verde vibrante transmite autenticidade e atitude imediata.
-                        </p>
-                    </div>
-
-                    <!-- Significado do Escudo & Valores -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-                            <h3 class="font-display font-bold text-slate-900 mb-1.5 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-esquerda-green"></span>
-                                Faixa com Verde Vibrante
-                            </h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                O banner superior em ardósia com letras em verde elétrico destaca o nome do clube com energia e modernidade.
-                            </p>
-                        </div>
-                        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-                            <h3 class="font-display font-bold text-slate-900 mb-1.5 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-black"></span>
-                                Emblema Circular
-                            </h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                O círculo preto com cinco pontos brancos simétricos evoca equilíbrio, foco central e identidade inconfundível.
-                            </p>
-                        </div>
-                        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm sm:col-span-2">
-                            <h3 class="font-display font-bold text-slate-900 mb-1.5 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-esquerda-slate"></span>
-                                Valores do Clube
-                            </h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Autenticidade, precisão, união no contraste e uma postura firme que transforma o simples em icônico.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Paleta de Cores Oficial -->
-                    <div>
-                        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-500 mb-3">Paleta Oficial (Clique para copiar)</h3>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <button onclick="copyHex('#2F3640', 'Cinza-Escuro Mão Esquerda')" class="group text-left bg-white p-2 rounded-xl border border-slate-200 hover:border-esquerda-dark hover:shadow-md transition-all">
-                                <div class="h-12 w-full rounded-lg bg-[#2F3640] mb-2"></div>
-                                <p class="text-xs font-bold text-slate-800">Cinza-Escuro</p>
-                                <p class="text-[11px] font-mono text-slate-500 group-hover:text-esquerda-dark">#2F3640</p>
-                            </button>
-                            <button onclick="copyHex('#000000', 'Preto Mão Esquerda')" class="group text-left bg-white p-2 rounded-xl border border-slate-200 hover:border-slate-900 hover:shadow-md transition-all">
-                                <div class="h-12 w-full rounded-lg bg-[#000000] mb-2"></div>
-                                <p class="text-xs font-bold text-slate-800">Preto</p>
-                                <p class="text-[11px] font-mono text-slate-500">#000000</p>
-                            </button>
-                            <button onclick="copyHex('#52E05E', 'Verde Vibrante Mão Esquerda')" class="group text-left bg-white p-2 rounded-xl border border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all">
-                                <div class="h-12 w-full rounded-lg bg-[#52E05E] mb-2"></div>
-                                <p class="text-xs font-bold text-slate-800">Verde Vibrante</p>
-                                <p class="text-[11px] font-mono text-slate-500 group-hover:text-emerald-600">#52E05E</p>
-                            </button>
-                            <button onclick="copyHex('#FFFFFF', 'Branco Mão Esquerda')" class="group text-left bg-white p-2 rounded-xl border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all">
-                                <div class="h-12 w-full rounded-lg bg-[#FFFFFF] border border-slate-200 mb-2"></div>
-                                <p class="text-xs font-bold text-slate-800">Branco</p>
-                                <p class="text-[11px] font-mono text-slate-500">#FFFFFF</p>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Escudo e Destaque (Direita no Desktop) -->
-                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-br from-slate-200/70 to-emerald-50/80 p-10 rounded-3xl border border-slate-200 shadow-inner order-1 lg:order-2">
-                    <svg class="w-60 h-64 sm:w-72 sm:h-80 drop-shadow-2xl" viewBox="0 0 400 440">
-                        <use href="#crest-mao-esquerda"/>
-                    </svg>
-                    <span class="mt-6 text-xs font-bold uppercase tracking-widest text-esquerda-dark bg-white px-4 py-1.5 rounded-full border border-slate-200 shadow-sm">
-                        Estética Minimalista
-                    </span>
-                </div>
-
-            </div>
+        <div class="flex gap-2">
+          <button onclick="setShowcaseBg('bg-white')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-900 border border-slate-300">Claro</button>
+          <button onclick="setShowcaseBg('bg-slate-950')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-950 text-white border border-slate-700">Escuro</button>
+          <button onclick="setShowcaseBg('bg-emerald-900')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-900 text-white border border-emerald-700">Verde</button>
         </div>
-    </section>
+      </div>
 
-    <!-- 5. Seção "A Rivalidade" (Comparativo Institucional) -->
-    <section id="rivalidade" class="py-20 md:py-28 bg-slate-900 text-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400">O Duelo de Identidades</span>
-                <h2 class="mt-2 font-display font-black text-3xl sm:text-4xl text-white">A Rivalidade</h2>
-                <p class="mt-3 text-slate-400 text-base sm:text-lg">
-                    Um comparativo institucional entre duas visões complementares e opostas nascidas em 2026.
-                </p>
-            </div>
+      <div id="crest-showcase" class="bg-slate-950 border border-slate-800 rounded-2xl p-8 grid grid-cols-1 sm:grid-cols-3 gap-8 items-center justify-items-center transition-colors duration-300 mb-10">
+        <svg class="w-36 h-40"><use href="#crest-mao-direita"/></svg>
+        <svg class="w-36 h-40"><use href="#crest-mao-esquerda"/></svg>
+        <svg class="w-36 h-36"><use href="#crest-mao-paraguai"/></svg>
+      </div>
 
-            <!-- Tabela / Cards Comparativos -->
-            <div class="bg-slate-800/70 backdrop-blur border border-slate-700/80 rounded-3xl overflow-hidden shadow-2xl">
-                <!-- Cabeçalho -->
-                <div class="grid grid-cols-3 bg-slate-800 border-b border-slate-700 p-4 sm:p-6 items-center text-center">
-                    <div class="flex flex-col items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-direita-orange"></span>
-                        <span class="font-display font-bold text-sm sm:text-lg text-white">Mão Direita</span>
-                    </div>
-                    <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Critério</div>
-                    <div class="flex flex-col items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-esquerda-green"></span>
-                        <span class="font-display font-bold text-sm sm:text-lg text-white">Mão Esquerda</span>
-                    </div>
-                </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+        <button onclick="copyColor('#FF5A00')" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition text-left">
+          <div class="w-full h-12 rounded-lg mb-2" style="background:#FF5A00"></div>
+          <p class="text-xs font-bold text-white">Laranja MD</p>
+          <p class="text-[11px] text-slate-400">#FF5A00</p>
+        </button>
+        <button onclick="copyColor('#0D4771')" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition text-left">
+          <div class="w-full h-12 rounded-lg mb-2" style="background:#0D4771"></div>
+          <p class="text-xs font-bold text-white">Azul MD</p>
+          <p class="text-[11px] text-slate-400">#0D4771</p>
+        </button>
+        <button onclick="copyColor('#5EF27B')" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition text-left">
+          <div class="w-full h-12 rounded-lg mb-2" style="background:#5EF27B"></div>
+          <p class="text-xs font-bold text-white">Verde ME</p>
+          <p class="text-[11px] text-slate-400">#5EF27B</p>
+        </button>
+        <button onclick="copyColor('#323842')" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition text-left">
+          <div class="w-full h-12 rounded-lg mb-2" style="background:#323842"></div>
+          <p class="text-xs font-bold text-white">Grafite ME</p>
+          <p class="text-[11px] text-slate-400">#323842</p>
+        </button>
+        <button onclick="copyColor('#0038A8')" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition text-left">
+          <div class="w-full h-12 rounded-lg mb-2" style="background:#0038A8"></div>
+          <p class="text-xs font-bold text-white">Azul Paraguai</p>
+          <p class="text-[11px] text-slate-400">#0038A8</p>
+        </button>
+        <button onclick="copyColor('#D52B1E')" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition text-left">
+          <div class="w-full h-12 rounded-lg mb-2" style="background:#D52B1E"></div>
+          <p class="text-xs font-bold text-white">Vermelho Paraguai</p>
+          <p class="text-[11px] text-slate-400">#D52B1E</p>
+        </button>
+      </div>
+    </div>
+  </section>
 
-                <!-- Linha 1: Cores -->
-                <div class="grid grid-cols-3 p-4 sm:p-6 border-b border-slate-700/60 items-center text-center text-xs sm:text-sm">
-                    <div class="flex items-center justify-center gap-1.5 flex-wrap">
-                        <span class="w-5 h-5 rounded-full bg-[#FF5A00] border border-white/20" title="Laranja"></span>
-                        <span class="w-5 h-5 rounded-full bg-[#0A3D62] border border-white/20" title="Azul-Marinho"></span>
-                        <span class="w-5 h-5 rounded-full bg-[#74B9FF] border border-white/20" title="Azul-Claro"></span>
-                    </div>
-                    <div class="font-semibold text-slate-300 uppercase tracking-wider text-[11px] sm:text-xs">Cores Principais</div>
-                    <div class="flex items-center justify-center gap-1.5 flex-wrap">
-                        <span class="w-5 h-5 rounded-full bg-[#2F3640] border border-white/20" title="Cinza-Escuro"></span>
-                        <span class="w-5 h-5 rounded-full bg-[#000000] border border-white/20" title="Preto"></span>
-                        <span class="w-5 h-5 rounded-full bg-[#52E05E] border border-white/20" title="Verde Vibrante"></span>
-                    </div>
-                </div>
+  <!-- Rodapé com Link do YouTube -->
+  <footer class="py-14 px-4 bg-slate-950 border-t border-slate-800 text-center">
+    <div class="max-w-4xl mx-auto flex flex-col items-center gap-6">
+      <p class="text-slate-400 text-sm">Acompanhe os vídeos e novidades no nosso canal oficial:</p>
+      <a href="https://youtube.com/@aleatoriedadesa?si=ih8lLZ5StaEQR4LS"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-red-600 hover:bg-red-500 text-white font-extrabold text-base shadow-lg shadow-red-600/25 transition transform hover:scale-105">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        Canal @aleatoriedadesa no YouTube
+      </a>
+      <p class="text-xs text-slate-500 mt-4">© 2026 Mão Direita & Mão Esquerda — Portal Institucional.</p>
+    </div>
+  </footer>
 
-                <!-- Linha 2: Estilo Visual -->
-                <div class="grid grid-cols-3 p-4 sm:p-6 border-b border-slate-700/60 items-center text-center text-xs sm:text-sm">
-                    <div class="text-slate-200 font-medium px-2">Clássico, detalhado e heráldico</div>
-                    <div class="font-semibold text-slate-300 uppercase tracking-wider text-[11px] sm:text-xs">Estilo Visual</div>
-                    <div class="text-slate-200 font-medium px-2">Minimalista, geométrico e moderno</div>
-                </div>
+  <!-- Modal Prévia Institucional -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-black text-white">Prévia Institucional</h3>
+        <button onclick="togglePreviewModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <p class="text-slate-300 text-sm leading-relaxed mb-4">
+        O encontro entre <strong>Mão Esquerda</strong> e <strong>Mão do Paraguai</strong> celebra duas identidades visuais fortes e tradicionais em um evento marcado para o dia <strong>26/12/2026 às 15:30</strong> (Horário de Brasília).
+      </p>
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-400 space-y-1 mb-5">
+        <p><strong class="text-slate-200">Data:</strong> 26/12/2026</p>
+        <p><strong class="text-slate-200">Horário:</strong> 15:30 (BRT)</p>
+        <p><strong class="text-slate-200">Equipes:</strong> Mão Esquerda vs Mão do Paraguai</p>
+      </div>
+      <button onclick="togglePreviewModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">Fechar</button>
+    </div>
+  </div>
 
-                <!-- Linha 3: Símbolo Central -->
-                <div class="grid grid-cols-3 p-4 sm:p-6 border-b border-slate-700/60 items-center text-center text-xs sm:text-sm">
-                    <div class="text-slate-200 font-medium px-2">Asas laranja, louros e bola azul</div>
-                    <div class="font-semibold text-slate-300 uppercase tracking-wider text-[11px] sm:text-xs">Símbolo Central</div>
-                    <div class="text-slate-200 font-medium px-2">Círculo preto com 5 pontos brancos</div>
-                </div>
+  <!-- Toast de Notificação -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-xl"></div>
 
-                <!-- Linha 4: Tradição -->
-                <div class="grid grid-cols-3 p-4 sm:p-6 items-center text-center text-xs sm:text-sm">
-                    <div class="text-slate-200 font-medium px-2">Fundação 2026 • Nobreza e impulso</div>
-                    <div class="font-semibold text-slate-300 uppercase tracking-wider text-[11px] sm:text-xs">Tradição</div>
-                    <div class="text-slate-200 font-medium px-2">Fundação 2026 • Atitude e contraste</div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
 
-    <!-- 6. Seção "Identidade Visual / Escudos" (Showcase Interativo) -->
-    <section id="identidade" class="py-20 md:py-28 bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Showcase Interativo</span>
-                <h2 class="mt-2 font-display font-black text-3xl sm:text-4xl text-slate-900">Identidade Visual &amp; Escudos</h2>
-                <p class="mt-3 text-slate-600 text-base">
-                    Teste a aplicação e a legibilidade dos escudos oficiais alternando o fundo abaixo.
-                </p>
-            </div>
+    function copyColor(hex) {
+      navigator.clipboard?.writeText(hex).then(() => {
+        showToast(`Cor ${hex} copiada!`);
+      }).catch(() => {
+        showToast(`Cor selecionada: ${hex}`);
+      });
+    }
 
-            <!-- Botões de Alternância de Fundo -->
-            <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
-                <button onclick="setShowcaseBg('light')" id="btn-bg-light" class="px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-slate-900 text-white shadow-md">
-                    Fundo Claro
-                </button>
-                <button onclick="setShowcaseBg('dark')" id="btn-bg-dark" class="px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
-                    Fundo Escuro
-                </button>
-                <button onclick="setShowcaseBg('color')" id="btn-bg-color" class="px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
-                    Fundo Colorido
-                </button>
-            </div>
+    function setShowcaseBg(bgClass) {
+      const box = document.getElementById('crest-showcase');
+      box.classList.remove('bg-white', 'bg-slate-950', 'bg-emerald-900');
+      box.classList.add(bgClass);
+    }
 
-            <!-- Grid dos Escudos no Showcase -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <!-- Card Mão Direita -->
-                <div id="showcase-direita" class="rounded-3xl p-10 sm:p-14 border border-slate-200 bg-slate-50 flex flex-col items-center justify-center transition-all duration-500 shadow-sm">
-                    <svg class="w-48 h-52 sm:w-56 sm:h-64 drop-shadow-xl transition-transform duration-300 hover:scale-105" viewBox="0 0 400 440">
-                        <use href="#crest-mao-direita"/>
-                    </svg>
-                    <p id="label-direita" class="mt-6 font-display font-bold text-slate-800 tracking-wide transition-colors duration-500">
-                        MÃO DIREITA
-                    </p>
-                </div>
-
-                <!-- Card Mão Esquerda -->
-                <div id="showcase-esquerda" class="rounded-3xl p-10 sm:p-14 border border-slate-200 bg-slate-50 flex flex-col items-center justify-center transition-all duration-500 shadow-sm">
-                    <svg class="w-48 h-52 sm:w-56 sm:h-64 drop-shadow-xl transition-transform duration-300 hover:scale-105" viewBox="0 0 400 440">
-                        <use href="#crest-mao-esquerda"/>
-                    </svg>
-                    <p id="label-esquerda" class="mt-6 font-display font-bold text-slate-800 tracking-wide transition-colors duration-500">
-                        MÃO ESQUERDA
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. Rodapé Simples -->
-    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-8">
-            <!-- Destaque para o Canal Oficial do YouTube -->
-            <div class="flex flex-col items-center text-center gap-3">
-                <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Acompanhe o Canal Oficial</p>
-                <a href="https://youtube.com/@aleatoriedadesa?si=ih8lLZ5StaEQR4LS" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-bold text-sm tracking-wide shadow-lg shadow-red-600/25 hover:shadow-red-600/40 hover:-translate-y-0.5 transition-all duration-300">
-                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                    </svg>
-                    <span>YouTube Oficial • @aleatoriedadesa</span>
-                </a>
-            </div>
-
-            <!-- Linha Institucional -->
-            <div class="w-full pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-3 h-3 rounded-full bg-direita-orange"></span>
-                    <span class="w-3 h-3 rounded-full bg-esquerda-green"></span>
-                    <p class="font-display font-bold text-white text-sm tracking-wide">
-                        Mão Direita &amp; Mão Esquerda — Desde 2026
-                    </p>
-                </div>
-                <p class="text-xs text-slate-500">
-                    Portal institucional dedicado à identidade visual e história dos dois clubes.
-                </p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts Interativos -->
-    <script>
-        // Menu Mobile Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        // Fechar menu mobile ao clicar em um link
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // Função para copiar código HEX com fallback seguro para iFrames
-        function copyHex(hex, colorName) {
-            const tempInput = document.createElement('input');
-            tempInput.value = hex;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                showToast(`${colorName} (${hex}) copiado!`);
-            } catch (err) {
-                showToast(`Código: ${hex}`);
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        // Exibir Toast de feedback
-        let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            toastMsg.textContent = message;
-            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-                toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 2500);
-        }
-
-        // Alternância de fundo no Showcase de Escudos
-        function setShowcaseBg(mode) {
-            const cardDireita = document.getElementById('showcase-direita');
-            const cardEsquerda = document.getElementById('showcase-esquerda');
-            const labelDireita = document.getElementById('label-direita');
-            const labelEsquerda = document.getElementById('label-esquerda');
-
-            const btnLight = document.getElementById('btn-bg-light');
-            const btnDark = document.getElementById('btn-bg-dark');
-            const btnColor = document.getElementById('btn-bg-color');
-
-            // Reset botões
-            [btnLight, btnDark, btnColor].forEach(btn => {
-                btn.className = 'px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200';
-            });
-
-            // Reset classes base dos cards
-            const baseCard = 'rounded-3xl p-10 sm:p-14 border flex flex-col items-center justify-center transition-all duration-500 shadow-sm ';
-
-            if (mode === 'light') {
-                btnLight.className = 'px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-slate-900 text-white shadow-md';
-                cardDireita.className = baseCard + 'bg-slate-50 border-slate-200';
-                cardEsquerda.className = baseCard + 'bg-slate-50 border-slate-200';
-                labelDireita.className = 'mt-6 font-display font-bold text-slate-800 tracking-wide transition-colors duration-500';
-                labelEsquerda.className = 'mt-6 font-display font-bold text-slate-800 tracking-wide transition-colors duration-500';
-            } else if (mode === 'dark') {
-                btnDark.className = 'px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-slate-900 text-white shadow-md';
-                cardDireita.className = baseCard + 'bg-slate-900 border-slate-800';
-                cardEsquerda.className = baseCard + 'bg-slate-900 border-slate-800';
-                labelDireita.className = 'mt-6 font-display font-bold text-white tracking-wide transition-colors duration-500';
-                labelEsquerda.className = 'mt-6 font-display font-bold text-white tracking-wide transition-colors duration-500';
-            } else if (mode === 'color') {
-                btnColor.className = 'px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-slate-900 text-white shadow-md';
-                cardDireita.className = baseCard + 'bg-gradient-to-br from-[#FF5A00] to-[#0A3D62] border-transparent shadow-xl';
-                cardEsquerda.className = baseCard + 'bg-gradient-to-br from-[#2F3640] to-[#52E05E] border-transparent shadow-xl';
-                labelDireita.className = 'mt-6 font-display font-bold text-white tracking-wide transition-colors duration-500';
-                labelEsquerda.className = 'mt-6 font-display font-bold text-white tracking-wide transition-colors duration-500';
-            }
-        }
-    </script>
+    function togglePreviewModal() {
+      document.getElementById('preview-modal').classList.toggle('hidden');
+    }
+  </script>
 </body>
 </html>
