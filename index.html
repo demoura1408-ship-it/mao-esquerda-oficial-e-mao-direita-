@@ -253,11 +253,56 @@
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 mt-1">Mandante</span>
           </div>
 
-          <div class="flex flex-col items-center justify-center">
-            <div class="px-6 py-3 rounded-2xl bg-slate-950 border border-slate-800 shadow-inner">
-              <span class="text-4xl sm:text-5xl font-black tracking-tighter text-slate-200">VS</span>
+          <div class="flex flex-col items-center justify-center w-full">
+            <!-- Bloco exibido ANTES das 15:30 (26/12/2026) -->
+            <div id="pre-match-block" class="flex flex-col items-center justify-center w-full">
+              <div class="px-6 py-3 rounded-2xl bg-slate-950 border border-slate-800 shadow-inner">
+                <span class="text-4xl sm:text-5xl font-black tracking-tighter text-slate-200">VS</span>
+              </div>
+              <div class="mt-4 px-4 py-2.5 rounded-2xl bg-slate-950/90 border border-slate-800 w-full max-w-[260px]">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Contagem Regressiva</p>
+                <p id="countdown-timer" class="text-2xl font-black tracking-widest text-white font-mono">--:--:--</p>
+              </div>
+              <p class="text-xs text-slate-400 mt-3 max-w-[260px] leading-relaxed">
+                O placar será liberado automaticamente às <strong class="text-emerald-400">15:30</strong>
+              </p>
             </div>
-            <p class="text-xs text-slate-400 uppercase tracking-widest mt-3">Estádio de 78</p>
+
+            <!-- Bloco do Placar (OCULTO até as 15:30 de 26/12/2026) -->
+            <div id="live-scoreboard-block" class="hidden flex-col items-center justify-center w-full">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest bg-red-600/20 text-red-400 border border-red-500/40 mb-3">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                AO VIVO
+              </span>
+
+              <div class="flex items-center justify-center gap-4 px-6 py-4 rounded-2xl bg-slate-950 border border-slate-700 shadow-inner w-full max-w-[280px]">
+                <!-- Placar Mão Esquerda -->
+                <div class="flex flex-col items-center">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">ME</span>
+                  <span id="score-me" class="text-4xl sm:text-5xl font-black text-white font-mono leading-none">0</span>
+                  <div class="flex items-center gap-1.5 mt-2">
+                    <button onclick="updateScore('me', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300 transition" aria-label="Remover 1 gol do Mão Esquerda">-1</button>
+                    <button onclick="updateScore('me', 1)" class="w-7 h-7 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition" aria-label="Adicionar 1 gol ao Mão Esquerda">+1</button>
+                  </div>
+                </div>
+
+                <span class="text-2xl font-black text-slate-600 select-none pb-4">&times;</span>
+
+                <!-- Placar Mão do Paraguai -->
+                <div class="flex flex-col items-center">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400 mb-1">MP</span>
+                  <span id="score-mp" class="text-4xl sm:text-5xl font-black text-white font-mono leading-none">0</span>
+                  <div class="flex items-center gap-1.5 mt-2">
+                    <button onclick="updateScore('mp', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300 transition" aria-label="Remover 1 gol do Mão do Paraguai">-1</button>
+                    <button onclick="updateScore('mp', 1)" class="w-7 h-7 rounded-lg bg-blue-600/20 hover:bg-blue-600/40 border border-blue-500/40 text-xs font-bold text-blue-300 transition" aria-label="Adicionar 1 gol ao Mão do Paraguai">+1</button>
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="resetScore()" class="mt-3 px-3 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white bg-slate-800/70 hover:bg-slate-800 border border-slate-700 transition">
+                Zerar placar
+              </button>
+            </div>
           </div>
 
           <div class="flex flex-col items-center">
@@ -634,6 +679,66 @@
     function togglePreviewModal() {
       document.getElementById('preview-modal').classList.toggle('hidden');
     }
+
+    // --- Lógica do Placar Programado (26/12/2026 às 15:30 - Horário de Brasília) ---
+    const MATCH_START_TIME = new Date('2026-12-26T15:30:00-03:00').getTime();
+    let scoreME = 0;
+    let scoreMP = 0;
+
+    function updateScore(team, delta) {
+      if (team === 'me') {
+        scoreME = Math.max(0, scoreME + delta);
+        document.getElementById('score-me').textContent = scoreME;
+      } else if (team === 'mp') {
+        scoreMP = Math.max(0, scoreMP + delta);
+        document.getElementById('score-mp').textContent = scoreMP;
+      }
+    }
+
+    function resetScore() {
+      scoreME = 0;
+      scoreMP = 0;
+      document.getElementById('score-me').textContent = '0';
+      document.getElementById('score-mp').textContent = '0';
+      showToast('Placar zerado: 0 x 0');
+    }
+
+    function padZero(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function checkMatchSchedule() {
+      const now = Date.now();
+      const diff = MATCH_START_TIME - now;
+      const preMatchBlock = document.getElementById('pre-match-block');
+      const liveBlock = document.getElementById('live-scoreboard-block');
+      const timerEl = document.getElementById('countdown-timer');
+
+      if (!preMatchBlock || !liveBlock || !timerEl) return;
+
+      if (diff <= 0) {
+        // A partir das 15:30: oculta contagem regressiva e libera o placar AO VIVO
+        preMatchBlock.classList.add('hidden');
+        liveBlock.classList.remove('hidden');
+        liveBlock.classList.add('flex');
+      } else {
+        // Antes das 15:30: mantém o placar oculto e atualiza a contagem regressiva
+        preMatchBlock.classList.remove('hidden');
+        liveBlock.classList.add('hidden');
+        liveBlock.classList.remove('flex');
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        timerEl.textContent = `${padZero(hours)}:${padZero(minutes)}:${padZero(seconds)}`;
+      }
+    }
+
+    // Executa imediatamente e verifica a cada segundo
+    checkMatchSchedule();
+    setInterval(checkMatchSchedule, 1000);
   </script>
 </body>
 </html>
